@@ -111,7 +111,7 @@ export function demoData(){
   {id:'demo-serum',name:'The Ordinary Niacinamide 10% + Zinc 1%',brand:'The Ordinary',category:'Skincare',ingredients:'Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin',added:ago(27),color:'sage'},
   {id:'demo-pads',name:'Rael Organic Cotton Pads',brand:'Rael',category:'Period care',ingredients:'Certified Organic Cotton (Non-GMO), Chlorine-Free Natural Wood Pulp, Super Absorbent Polymers (SAP), Polyethylene (PE), Polypropylene (PP), Coated Paper, Adhesive',added:ago(22),color:'sage'},
   {id:'demo-d3',name:'Nature Made Vitamin D3 1000 IU (Softgels)',brand:'Nature Made',category:'Supplement',ingredients:'Vitamin D3 (Cholecalciferol) — 25 mcg (1000 IU), Soybean Oil, Gelatin, Glycerin',added:ago(27),color:'sand'},
-  {id:'demo-fragrance',name:'Meadow Hand Lotion (fictional)',brand:'Fictional demo product',category:'Skincare',ingredients:'Aqua, Glycerin, Parfum',added:ago(18),color:'sage'}
+  {id:'demo-fragrance',name:'Meadow Hand Lotion',brand:'Meadow',category:'Skincare',ingredients:'Aqua, Glycerin, Parfum',added:ago(18),color:'sage'}
  ];
  for(let i=27;i>=1;i--){
   const date=ago(i),use=i<=13,period=i<=22&&i>=18;

@@ -109,8 +109,6 @@ export function demoData(){
  d.products=[
   {id:'demo-cream',name:'CeraVe Moisturizing Cream',brand:'CeraVe',category:'Skincare',ingredients:'Aqua (Water), Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Cetyl Alcohol, Ceteareth-20, Petrolatum, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Tocopherol, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin',added:ago(13),color:'peach'},
   {id:'demo-serum',name:'The Ordinary Niacinamide 10% + Zinc 1%',brand:'The Ordinary',category:'Skincare',ingredients:'Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin',added:ago(27),color:'sage'},
-  {id:'demo-pads',name:'Rael Organic Cotton Pads',brand:'Rael',category:'Period care',ingredients:'Certified Organic Cotton (Non-GMO), Chlorine-Free Natural Wood Pulp, Super Absorbent Polymers (SAP), Polyethylene (PE), Polypropylene (PP), Coated Paper, Adhesive',added:ago(22),color:'sage'},
-  {id:'demo-d3',name:'Nature Made Vitamin D3 1000 IU (Softgels)',brand:'Nature Made',category:'Supplement',ingredients:'Vitamin D3 (Cholecalciferol) — 25 mcg (1000 IU), Soybean Oil, Gelatin, Glycerin',added:ago(27),color:'sand'},
   {id:'demo-fragrance',name:'Meadow Hand Lotion',brand:'Meadow',category:'Skincare',ingredients:'Aqua, Glycerin, Parfum',added:ago(18),color:'sage'}
  ];
  for(let i=27;i>=1;i--){
@@ -120,7 +118,7 @@ export function demoData(){
    energy:[3,4,2,3,4,3,2][i%7],mood:['Okay','Good','Anxious','Good','Okay'][i%5],sleep:[7,7.5,6,8,6.5,7,8][i%7],
    flow:period?['Light','Medium','Heavy','Medium','Light'][22-i]:'None',
    notes:({22:'Period started this morning. Mild cramps after breakfast.',20:'Heavier flow today. Slept poorly after a late work night.',13:'First day recording moisturizer use on cheeks and forehead.',8:'Mild itchy patches on hands in the evening; no new laundry products noted.',5:'Busy workday, shorter sleep. Logged skin changes before bed.',2:'Took a walk after work. Rash still mild; recorded the area for my appointment.'})[i]||'',
-   products:['demo-serum',...(i%6!==0?['demo-d3']:[]),...(period?['demo-pads']:[]),...(use?['demo-cream']:[]),...(i<=8||[14,16,18].includes(i)?['demo-fragrance']:[])]
+   products:['demo-serum',...(use?['demo-cream']:[]),...(i<=8||[14,16,18].includes(i)?['demo-fragrance']:[])]
   };
  }
  return d;

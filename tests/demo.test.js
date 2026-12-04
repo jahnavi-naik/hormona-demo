@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {demoData,insights,localDate,cycleInfo,patternResearch} from '../src/domain.js';
 test('fictional Sofia records preserve the rehearsed comparison and vary daily context',()=>{
  const data=demoData(),logs=Object.values(data.logs);
- assert.equal(data.products.length,5);
+ assert.equal(data.products.length,3);
  assert.ok(data.products.every(p=>p.ingredients.length>0));
+ assert.ok(logs.every(log=>log.products.every(id=>data.products.some(product=>product.id===id))));
  assert.equal(data.demo,true);assert.equal(data.profile.name,'Sofia');
  assert.equal(logs.length,27);assert.equal(data.logs[localDate()],undefined);
  assert.match(insights(data).find(s=>s.product?.id==='demo-cream'&&s.symptom==='Breakouts').body,/9 of 13.*0 of 14/);

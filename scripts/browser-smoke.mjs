@@ -18,7 +18,7 @@ await page.getByRole('button',{name:'↓ Export as PDF',exact:true}).click();
 const download=await downloadPromise;await download.saveAs(path.join(artifactDir,'sofia-doctor-notes.pdf'));
 await page.locator('nav [data-page=products]').click();
 const images = page.locator('.product-image');
-assert.equal(await images.count(),5);
+assert.equal(await images.count(),3);
 for (const image of await images.all()) {
   await image.scrollIntoViewIfNeeded();
   await image.evaluate(element => element.decode());

@@ -1,4 +1,4 @@
-import {symptoms,symptomName,symptomSeverity,symptomNames,localDate,cycleInfo,parseIngredients,ingredientNotes,patternResearch,insights,emptyData,demoData} from './domain.js?v=7';
+import {symptoms,symptomName,symptomSeverity,symptomNames,localDate,cycleInfo,parseIngredients,ingredientNotes,patternResearch,insights,emptyData,demoData} from './domain.js?v=8';
 const key='hormona-v1';
 const presentationDemo = new URLSearchParams(window.location.search).get('demo') === '1';
 let data = presentationDemo ? demoData() : emptyData();

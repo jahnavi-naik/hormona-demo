@@ -99,4 +99,28 @@ export function insights(data) {
  return out.sort((a,b)=>b.score-a.score).slice(0,6);
 }
 export function emptyData(){return {version:1,profile:{name:'',lastPeriod:'',cycleLength:28,periodLength:5,focus:'Skin & breakouts'},products:[],logs:{}};}
-export function demoData(){const d=emptyData();d.demo=true;d.profile={name:'Sofia',lastPeriod:localDate(new Date(new Date().setDate(new Date().getDate()-22))),cycleLength:28,periodLength:5,focus:'Skin & breakouts'};d.products=[{id:'demo-cleanser',name:'Gentle gel cleanser',brand:'Daily essentials',category:'Skincare',ingredients:'Aqua, Glycerin, Coco-Glucoside, Panthenol',added:localDate(),color:'sage'},{id:'demo-cream',name:'Daily glow moisturizer',brand:'Daily essentials',category:'Skincare',ingredients:'Aqua, Glycerin, Niacinamide, Parfum',added:localDate(),color:'peach'},{id:'demo-spf',name:'Mineral sunscreen SPF 30',brand:'Daily essentials',category:'Skincare',ingredients:'Zinc Oxide, Aqua, Glycerin',added:localDate(),color:'sand'}];for(let i=27;i>=1;i--){const date=localDate(new Date(new Date().setDate(new Date().getDate()-i)));const use=i<=13;d.logs[date]={date,symptoms:{Breakouts:use&&i%3!==0?2:0,Cramps:i>23?2:0,'Itchy rash':use&&i<=8?1:0},energy:3,mood:'Okay',sleep:7,flow:'None',notes:'',products:['demo-cleanser','demo-spf',...(use?['demo-cream']:[])]};}return d;}
+export function demoData(){
+ const d=emptyData();
+ const ago=days=>{const date=new Date();date.setDate(date.getDate()-days);return localDate(date);};
+ d.demo=true;
+ d.profile={name:'Sofia',lastPeriod:ago(22),cycleLength:28,periodLength:5,focus:'Skin & breakouts'};
+ // Real product identities supplied by the user; all patient records are synthetic.
+ // Ingredient and material lists were supplied by the user; verify against the package in use.
+ d.products=[
+  {id:'demo-cream',name:'CeraVe Moisturizing Cream',brand:'CeraVe',category:'Skincare',ingredients:'Aqua (Water), Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Cetyl Alcohol, Ceteareth-20, Petrolatum, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Tocopherol, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin',added:ago(13),color:'peach'},
+  {id:'demo-serum',name:'The Ordinary Niacinamide 10% + Zinc 1%',brand:'The Ordinary',category:'Skincare',ingredients:'Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin',added:ago(27),color:'sage'},
+  {id:'demo-pads',name:'Rael Organic Cotton Pads',brand:'Rael',category:'Period care',ingredients:'Certified Organic Cotton (Non-GMO), Chlorine-Free Natural Wood Pulp, Super Absorbent Polymers (SAP), Polyethylene (PE), Polypropylene (PP), Coated Paper, Adhesive',added:ago(22),color:'sage'},
+  {id:'demo-d3',name:'Nature Made Vitamin D3 1000 IU (Softgels)',brand:'Nature Made',category:'Supplement',ingredients:'Vitamin D3 (Cholecalciferol) — 25 mcg (1000 IU), Soybean Oil, Gelatin, Glycerin',added:ago(27),color:'sand'}
+ ];
+ for(let i=27;i>=1;i--){
+  const date=ago(i),use=i<=13,period=i<=22&&i>=18;
+  d.logs[date]={date,
+   symptoms:{Breakouts:use&&i%3!==0?2:0,Cramps:i<=22&&i>=19?(i===20?2:1):0,Bloating:i<=23&&i>=19?1:0,Headache:i%9===0?1:0,'Low energy':i%7===2?1:0,'Itchy rash':use&&i<=8?1:0},
+   energy:[3,4,2,3,4,3,2][i%7],mood:['Okay','Good','Anxious','Good','Okay'][i%5],sleep:[7,7.5,6,8,6.5,7,8][i%7],
+   flow:period?['Light','Medium','Heavy','Medium','Light'][22-i]:'None',
+   notes:({22:'Period started this morning. Mild cramps after breakfast.',20:'Heavier flow today. Slept poorly after a late work night.',13:'First day recording moisturizer use on cheeks and forehead.',8:'Mild itchy patches on cheeks in the evening; no new laundry products noted.',5:'Busy workday, shorter sleep. Logged skin changes before bed.',2:'Took a walk after work. Rash still mild; recorded the area for my appointment.'})[i]||'',
+   products:['demo-serum',...(i%6!==0?['demo-d3']:[]),...(period?['demo-pads']:[]),...(use?['demo-cream']:[])]
+  };
+ }
+ return d;
+}
